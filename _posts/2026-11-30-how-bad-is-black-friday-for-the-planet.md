@@ -5,7 +5,9 @@ title: How bad is Black Friday for the planet?
 description: Black Friday sells more of almost everything, most of it shipped, much of it sent back. Here is what the evidence says about the cost, and what you can do that goes further than not shopping.
 ---
 
-Black Friday was on 27 November this year. In the US, shoppers spent a record $13.1 billion online that day, 11% more than last year, according to Adobe Analytics figures [reported by Fox Business](https://www.foxbusiness.com/retail/black-friday-online-shopping-sales-beat-expectations). In the UK, Black Friday spending was put at £13.3 billion in 2023, a Mintel estimate [quoted by Which?](https://www.which.co.uk/policy-and-insight/article/nine-in-10-black-friday-deals-cheaper-or-same-price-at-other-times-of-the-year-which-finds-a4Z2J3u5lTI2).
+Black Friday has become the start of the busiest shopping stretch of the year. Adobe [expected](https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record) Americans to spend $47.5 billion online in the five days from Thanksgiving to Cyber Monday alone, around a sixth of the whole holiday season. The discounts encourage a lot of buying, some of it things people need and a lot of it things they don't, and every order adds delivery miles and packaging waste.
+
+This year it fell on 27 November. In the US, shoppers spent a record $13.1 billion online that day, 11% more than last year, according to Adobe Analytics figures [reported by Fox Business](https://www.foxbusiness.com/retail/black-friday-online-shopping-sales-beat-expectations). In the UK, Black Friday spending was put at £13.3 billion in 2023, a Mintel estimate [quoted by Which?](https://www.which.co.uk/policy-and-insight/article/nine-in-10-black-friday-deals-cheaper-or-same-price-at-other-times-of-the-year-which-finds-a4Z2J3u5lTI2).
 
 There is no reliable figure for the total carbon cost of Black Friday. A few estimates circulate online, but they vary widely and we couldn't check how they were worked out. So we've looked at the parts that are well measured instead: what gets bought, how it gets to us, how much of it comes back, and where it ends up.
 
