@@ -7,7 +7,7 @@ description: Black Friday sells more of almost everything, most of it shipped, m
 
 Black Friday was on 27 November this year. In the US, shoppers spent a record $13.1 billion online that day, 11% more than last year, according to Adobe Analytics figures [reported by Fox Business](https://www.foxbusiness.com/retail/black-friday-online-shopping-sales-beat-expectations). In the UK, Black Friday spending was put at £13.3 billion in 2023, a Mintel estimate [quoted by Which?](https://www.which.co.uk/policy-and-insight/article/nine-in-10-black-friday-deals-cheaper-or-same-price-at-other-times-of-the-year-which-finds-a4Z2J3u5lTI2).
 
-You will see headline figures for the carbon footprint of Black Friday itself. We haven't used any of them. The ones we found rest on assumptions we couldn't check, and they disagree with each other by large margins. What we can do is look at the parts that are well measured: what gets bought, how it gets to us, how much of it comes back, and where it ends up.
+There is no reliable figure for the total carbon cost of Black Friday. A few estimates circulate online, but they vary widely and we couldn't check how they were worked out. So we've looked at the parts that are well measured instead: what gets bought, how it gets to us, how much of it comes back, and where it ends up.
 
 ## Clothes
 
