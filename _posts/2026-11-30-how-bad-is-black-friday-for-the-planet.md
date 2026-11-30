@@ -1,6 +1,8 @@
 ---
 countries: [eu, us, uk]
 tags: [grow]
+hero: /assets/images/posts/black-friday.jpg
+image: /assets/images/posts/black-friday.jpg
 title: How bad is Black Friday for the planet?
 description: Black Friday sells more of almost everything, most of it shipped, much of it sent back. Here is what the evidence says about the cost, and what you can do that goes further than not shopping.
 ---
@@ -49,3 +51,5 @@ Buying less is the obvious answer, and it does shrink your footprint. Your handp
 - **Back the businesses doing it differently.** US outdoor retailer REI has closed its stores on Black Friday every year since 2015, and this year [gave 12,000 staff](https://www.rei.com/newsroom/article/rei-co-op-continues-to-opt-outside-on-black-friday) a paid day off to spend outside. Companies notice where their customers go, and why.
 
 None of this means never buying anything. When you do need something, buying it once, buying it well and keeping it going is the habit that counts. For more ideas, see [Grow your handprint](/grow-your-handprint/).
+
+<small>Photo: Ashkan Forouzani on Unsplash</small>
