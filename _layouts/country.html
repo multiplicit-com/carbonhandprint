@@ -37,7 +37,7 @@ layout: default
   {% assign news = site.news | where_exp: "n", "n.countries contains page.country" %}
   {% if news.size > 0 %}
   <h2>In the news</h2>
-  {% include newscards.html country=page.country %}
+  <div class="loadmore" data-step="8">{% include newscards.html country=page.country %}</div>
   {% endif %}
 
 </article>
