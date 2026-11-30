@@ -11,7 +11,7 @@ You will see headline figures for the carbon footprint of Black Friday itself. W
 
 ## Clothes
 
-Clothing is one of the biggest Black Friday categories, and one of the best studied. The European Environment Agency [found](https://www.eea.europa.eu/en/newsroom/news/consumption-of-clothing-footwear-other-textiles-in-the-eu-reaches-new-record-high) that the average person in the EU bought 19 kg of clothing, footwear and household textiles in 2022, up from 17 kg in 2019. Measured across raw materials, emissions, water and land, textiles were the fifth largest pressure out of twelve areas of household spending.
+Black Friday discounts cover almost everything, but clothes and electronics stand out, both for how much we buy and for how well their impact has been studied. The European Environment Agency [found](https://www.eea.europa.eu/en/newsroom/news/consumption-of-clothing-footwear-other-textiles-in-the-eu-reaches-new-record-high) that the average person in the EU bought 19 kg of clothing, footwear and household textiles in 2022, up from 17 kg in 2019. Measured across raw materials, emissions, water and land, textiles were the fifth largest pressure out of twelve areas of household spending.
 
 Most of it doesn't come back round. The same report found that 85% of textile waste from EU households wasn't collected separately in 2022, so it went into general rubbish for landfill or incineration.
 
@@ -19,7 +19,7 @@ Some clothes never get worn at all. The European Commission [estimates](https://
 
 ## Electronics
 
-Phones, laptops, TVs and headphones are the other big Black Friday sellers, and the waste from them is growing fast. The UN's [Global E-waste Monitor](https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling) found that the world produced a record 62 million tonnes of electronic waste in 2022, 82% more than in 2010. Less than a quarter of it, 22.3%, was documented as properly collected and recycled. The report puts the value of recoverable materials going unaccounted for at $62 billion a year.
+Phones, laptops, TVs and headphones are among the most advertised Black Friday deals, and the waste from them is growing fast. The UN's [Global E-waste Monitor](https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling) found that the world produced a record 62 million tonnes of electronic waste in 2022, 82% more than in 2010. Less than a quarter of it, 22.3%, was documented as properly collected and recycled. The report puts the value of recoverable materials going unaccounted for at $62 billion a year.
 
 An upgrade bought because it was discounted, rather than because the old one stopped working, adds to that pile.
 
@@ -43,7 +43,7 @@ Buying less is the obvious answer, and it does shrink your footprint. Your handp
 - **Use your right to repair, and tell people about it.** The EU's right to repair law, [passed](https://www.europarl.europa.eu/news/en/press-room/20240419IPR20590/right-to-repair-making-repair-easier-and-more-appealing-to-consumers) by the European Parliament in 2024 by 584 votes to 3, requires manufacturers to repair common household goods, including washing machines, vacuum cleaners and smartphones, and adds an extra year to the legal guarantee when you choose repair over replacement. Laws like this only work if people know they exist.
 - **Give things a second life.** Pass on what you no longer use, through friends, charity shops or local resale groups. Buying second-hand gifts, or giving experiences instead of things, takes demand away from new production.
 - **Lend and borrow.** A drill, a tent or a sewing machine used a few times a year can serve a whole street.
-- **Ask retailers and representatives for better rules.** The EU's ban on destroying unsold clothes happened because people pushed for it. Telling your [MP or councillor](/articles/2026/11/why-telling-your-mp-about-climate-works/) what you'd like to see on waste, repair and packaging is one of the most effective things you can do.
+- **Ask retailers and representatives for better rules.** Rules like the EU's ban on destroying unsold clothes show that the law can change what happens to stock nobody wants. Telling your [MP or councillor](/articles/2026/11/why-telling-your-mp-about-climate-works/) what you'd like to see on waste, repair and packaging is one of the most effective things you can do.
 - **Back the businesses doing it differently.** US outdoor retailer REI has closed its stores on Black Friday every year since 2015, and this year [gave 12,000 staff](https://www.rei.com/newsroom/article/rei-co-op-continues-to-opt-outside-on-black-friday) a paid day off to spend outside. Companies notice where their customers go, and why.
 
 None of this means never buying anything. When you do need something, buying it once, buying it well and keeping it going is the habit that counts. For more ideas, see [Grow your handprint](/grow-your-handprint/).
