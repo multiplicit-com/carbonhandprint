@@ -63,7 +63,7 @@ Global deals set the direction, but they are delivered by millions of decisions 
 
 ## The Paris Agreement in the news
 
-{% include newscards.html tag="paris-agreement" %}
+<div class="loadmore" data-step="8" data-years>{% include newscards.html tag="paris-agreement" %}</div>
 
 <p class="meta">Last updated 26 November 2026.</p>
 

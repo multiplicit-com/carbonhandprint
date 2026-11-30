@@ -41,17 +41,42 @@
   }
   for (const w of document.querySelectorAll('.loadmore')) {
     const step = +w.dataset.step || 4, items = [...w.querySelectorAll('.newscards > li')];
-    if (items.length <= step) continue;
-    let shown = step;
-    const show = () => items.forEach((li, i) => li.hidden = i >= shown);
+    let shown = step, year = '';
+    const yr = li => (li.querySelector('time')?.getAttribute('datetime') || '').slice(0, 4);
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'loadmore-btn'; btn.textContent = 'Load more';
+    const show = () => {
+      if (year) { items.forEach(li => li.hidden = yr(li) !== year); btn.hidden = true; return; }
+      items.forEach((li, i) => li.hidden = i >= shown);
+      btn.hidden = shown >= items.length;
+    };
     btn.addEventListener('click', () => {
       shown += step; show();
-      items[shown - step].querySelector('a')?.focus({preventScroll: true});
-      if (shown >= items.length) btn.remove();
+      items[shown - step]?.querySelector('a')?.focus({preventScroll: true});
     });
-    w.after(btn); show();
+    if (w.dataset.years !== undefined) {
+      const years = [...new Set(items.map(yr).filter(Boolean))];
+      if (years.length > 1) {
+        const bar = document.createElement('p');
+        bar.className = 'yearfilter';
+        bar.append('Year: ');
+        const opts = [['', 'All'], ...years.map(y => [y, y])];
+        const buttons = opts.map(([v, label], i) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.setAttribute('aria-pressed', v === '' ? 'true' : 'false');
+          b.addEventListener('click', () => {
+            year = v; shown = step; show();
+            buttons.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+          });
+          if (i) bar.append(Object.assign(document.createElement('span'), {className: 'sep', textContent: ' · '}));
+          bar.append(b);
+          return b;
+        });
+        w.before(bar);
+      }
+    }
+    if (items.length > step || w.dataset.years !== undefined) { w.after(btn); show(); }
   }
   for (const h of document.querySelectorAll('.htl')) {
     const track = h.querySelector('.htl-track'), nav = h.querySelector('.htl-nav');
