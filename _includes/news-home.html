@@ -1,0 +1,4 @@
+{%- comment -%}Sets news_home (the on-site page an In brief belongs to) and news_href (that page, anchored to the item where possible) for include.item.{%- endcomment -%}
+{%- assign ni = include.item -%}
+{%- if ni.related -%}{%- assign news_home = ni.related.first.url -%}{%- elsif ni.countries -%}{%- assign news_home = '/countries/' | append: ni.countries.first | append: '/' -%}{%- else -%}{%- assign news_home = '/paris-agreement/' -%}{%- endif -%}
+{%- if news_home contains '#' -%}{%- assign news_href = news_home | relative_url -%}{%- else -%}{%- assign news_href = news_home | relative_url | append: '#n-' | append: ni.slug -%}{%- endif -%}
