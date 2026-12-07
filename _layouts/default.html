@@ -78,6 +78,11 @@
       }
     }
     if (items.length > step || w.dataset.years !== undefined) { w.after(btn); show(); }
+    const target = location.hash.startsWith('#n-') && w.querySelector(location.hash);
+    if (target && target.hidden) {
+      shown = Math.ceil((items.indexOf(target) + 1) / step) * step; show();
+      target.scrollIntoView();
+    }
   }
   for (const h of document.querySelectorAll('.htl')) {
     const track = h.querySelector('.htl-track'), nav = h.querySelector('.htl-nav');
