@@ -16,6 +16,8 @@ Sets crumb_names and crumb_urls: the steps between Home and the current page.
   {%- if crumb_c.part_of -%}{%- assign crumb_bloc = site.data.countries[crumb_c.part_of] -%}
     {%- assign crumb_names = crumb_names | push: crumb_bloc.name -%}{%- assign crumb_bloc_url = "/countries/" | append: crumb_c.part_of | append: "/" -%}{%- assign crumb_urls = crumb_urls | push: crumb_bloc_url -%}
   {%- endif -%}
+{%- elsif page.layout == "brief" -%}
+  {%- assign crumb_names = crumb_names | push: "News" -%}{%- assign crumb_urls = crumb_urls | push: "/news/" -%}
 {%- elsif page.url == "/events/" -%}
   {%- assign crumb_names = crumb_names | push: "Paris Agreement" -%}{%- assign crumb_urls = crumb_urls | push: "/paris-agreement/" -%}
 {%- elsif page.section == "explore" and page.url != "/what-is-a-carbon-handprint/" and page.url != "/grow-your-handprint/" -%}

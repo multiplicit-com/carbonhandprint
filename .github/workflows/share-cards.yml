@@ -1,6 +1,7 @@
 name: Share cards
 
-# Redraws the share pictures for pages, articles, countries and events.
+# Makes a page for each In brief, and redraws the share pictures for pages,
+# articles, In briefs, countries and events.
 # Runs only when those change, and commits only if a picture changed.
 on:
   push:
@@ -9,12 +10,14 @@ on:
       - "*.md"
       - "*.html"
       - "_posts/**"
+      - "_news/**"
       - "countries/**"
       - "events/**"
       - "_data/countries.yml"
       - "_data/events.yml"
       - "_data/types.yml"
       - "tools/share_cards.py"
+      - "tools/briefs.py"
   workflow_dispatch:
 
 permissions:
@@ -29,17 +32,18 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - name: Draw share cards
+      - name: Make In brief pages and draw share cards
         run: |
           pip install --quiet pillow==13.0.0 pyyaml
+          python3 tools/briefs.py
           python3 tools/share_cards.py
       - name: Commit any changes
         run: |
-          git add -A assets/images/share.png assets/images/share _data/share_cards.yml
+          git add -A news assets/images/share.png assets/images/share _data/share_cards.yml
           if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update share cards"
+          git commit -m "Update In brief pages and share cards"
           git pull --rebase
           git push
           # Pushes made by this workflow don't start a Pages build on their own

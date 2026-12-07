@@ -22,14 +22,10 @@ sitemap: false
   {%- assign summary = n.description | default: n.excerpt | strip_html | strip_newlines | truncate: 280 %}
 {%- else %}
   {%- assign rel = nil %}
-  {%- if n.snippet %}
-    {%- if n.related %}{% assign rel = n.related.first.url %}
-    {%- elsif n.countries %}{% assign rel = '/countries/' | append: n.countries.first | append: '/' %}
-        {%- else %}{% assign rel = '/news/' %}{% endif %}
-    {%- assign url = rel | absolute_url %}
+  {%- if n.snippet %}{% include news-home.html item=n %}{% assign rel = news_href %}{% assign url = rel | absolute_url %}
   {%- else %}{% assign url = n.link %}{% endif %}
   {%- assign card = nil %}{% if rel %}{% assign relpage = rel | split: '#' | first %}{% assign card = site.data.share_cards[relpage] %}{% endif %}
-  {%- if n.card_image %}{% assign img = n.card_image %}{% elsif card %}{% assign img = card | absolute_url %}{% else %}{% assign img = '/assets/images/share.png' | absolute_url %}{% endif %}
+  {%- if n.snippet and card %}{% assign img = card | absolute_url %}{% elsif n.card_image %}{% assign img = n.card_image %}{% elsif card %}{% assign img = card | absolute_url %}{% else %}{% assign img = '/assets/images/share.png' | absolute_url %}{% endif %}
   {%- assign summary = n.description | strip_html | strip_newlines %}
   {%- if n.source %}{% assign summary = summary | append: ' (' | append: n.source | append: ')' %}{% endif %}
 {%- endif %}

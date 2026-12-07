@@ -4,8 +4,8 @@
 Usage:
     python3 tools/share_cards.py
 
-Writes a 1200x630 PNG for every country page, climate talks page, article
-without its own image, and top-level page to assets/images/share/, plus the
+Writes a 1200x630 PNG for every country page, climate talks page, In brief,
+article without its own image, and top-level page to assets/images/share/, plus the
 site-wide default at assets/images/share.png. It also writes
 _data/share_cards.yml, which maps each page URL to its picture so the layout
 and the social feed can find it. Pages left out keep the default picture.
@@ -190,6 +190,15 @@ def pages():
             e.get("kind"), "UN climate talks")
         meta = " · ".join(x for x in (dates(e) if e else None, e.get("place")) if x)
         yield fm["permalink"], fm["title"], kicker, e.get("text"), "blue", meta
+
+    for name in sorted(os.listdir(os.path.join(ROOT, "_news"))):
+        fm = front_matter(os.path.join(ROOT, "_news", name))
+        if not fm or not fm.get("snippet"):
+            continue
+        s = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d{4}-\d{2}-\d{2}-", "", os.path.splitext(name)[0]).lower()).strip("-")
+        accent = "blue" if fm.get("events") else countries.get((fm.get("countries") or [None])[0], {}).get("accent", "teal")
+        meta = " · ".join(x for x in (fmt(fm["date"], True), fm.get("source")) if x)
+        yield f"/news/{s}/", fm["title"], "In brief", fm.get("description"), accent, meta
 
     for name in sorted(os.listdir(os.path.join(ROOT, "_posts"))):
         fm = front_matter(os.path.join(ROOT, "_posts", name))
