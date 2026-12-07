@@ -23,7 +23,7 @@ Source for [carbonhandprint.org](https://carbonhandprint.org). A plain [Jekyll](
 
 Images: upload them to `assets/images/` and use `![Description](/assets/images/photo.jpg)`. Always fill in the description (it is the alt text).
 
-SEO: the `description:` line is what Google and social media show, so keep it to one clear sentence. Add `image: /assets/images/your-photo.jpg` to give a post its own share picture; otherwise the default share card is used.
+SEO: the `description:` line is what Google and social media show, so keep it to one clear sentence. Add `image: /assets/images/your-photo.jpg` to give a post its own share picture. Otherwise the page gets its own share card (title, summary and the site's colours), made by `tools/share_cards.py`. The Share cards workflow runs it whenever pages, articles, countries or events change, and pages it doesn't cover use the default card at `assets/images/share.png`. To run it yourself: `pip install pillow pyyaml && python3 tools/share_cards.py`.
 
 ## Kinds of content
 

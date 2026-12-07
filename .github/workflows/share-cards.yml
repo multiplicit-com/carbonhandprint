@@ -1,0 +1,48 @@
+name: Share cards
+
+# Redraws the share pictures for pages, articles, countries and events.
+# Runs only when those change, and commits only if a picture changed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.md"
+      - "*.html"
+      - "_posts/**"
+      - "countries/**"
+      - "events/**"
+      - "_data/countries.yml"
+      - "_data/events.yml"
+      - "_data/types.yml"
+      - "tools/share_cards.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: share-cards
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw share cards
+        run: |
+          pip install --quiet pillow==13.0.0 pyyaml
+          python3 tools/share_cards.py
+      - name: Commit any changes
+        run: |
+          git add -A assets/images/share.png assets/images/share _data/share_cards.yml
+          if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update share cards"
+          git pull --rebase
+          git push
+          # Pushes made by this workflow don't start a Pages build on their own
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -16,15 +16,20 @@ sitemap: false
 {%- for n in all limit: 25 %}
 {%- if n.collection == "posts" %}
   {%- assign url = n.url | absolute_url %}
-  {%- assign img = n.image | default: site.defaults.last.values.image | absolute_url %}
+  {%- assign img = n.image | default: site.defaults.last.values.image %}
+  {%- if img == site.defaults.last.values.image and site.data.share_cards[n.url] %}{% assign img = site.data.share_cards[n.url] %}{% endif %}
+  {%- assign img = img | absolute_url %}
   {%- assign summary = n.description | default: n.excerpt | strip_html | strip_newlines | truncate: 280 %}
 {%- else %}
+  {%- assign rel = nil %}
   {%- if n.snippet %}
-    {%- if n.related %}{% assign url = n.related.first.url | absolute_url %}
-    {%- elsif n.countries %}{% assign url = '/countries/' | append: n.countries.first | append: '/' | absolute_url %}
-        {%- else %}{% assign url = '/news/' | absolute_url %}{% endif %}
+    {%- if n.related %}{% assign rel = n.related.first.url %}
+    {%- elsif n.countries %}{% assign rel = '/countries/' | append: n.countries.first | append: '/' %}
+        {%- else %}{% assign rel = '/news/' %}{% endif %}
+    {%- assign url = rel | absolute_url %}
   {%- else %}{% assign url = n.link %}{% endif %}
-  {%- if n.card_image %}{% assign img = n.card_image %}{% else %}{% assign img = '/assets/images/share.png' | absolute_url %}{% endif %}
+  {%- assign card = nil %}{% if rel %}{% assign relpage = rel | split: '#' | first %}{% assign card = site.data.share_cards[relpage] %}{% endif %}
+  {%- if n.card_image %}{% assign img = n.card_image %}{% elsif card %}{% assign img = card | absolute_url %}{% else %}{% assign img = '/assets/images/share.png' | absolute_url %}{% endif %}
   {%- assign summary = n.description | strip_html | strip_newlines %}
   {%- if n.source %}{% assign summary = summary | append: ' (' | append: n.source | append: ')' %}{% endif %}
 {%- endif %}
