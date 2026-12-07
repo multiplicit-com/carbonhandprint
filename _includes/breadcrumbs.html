@@ -1,0 +1,2 @@
+{%- include crumbs.html -%}
+{%- if crumb_names.size > 0 %}<nav class="crumbs" aria-label="Breadcrumb"><ol>{% for n in crumb_names %}<li><a href="{{ crumb_urls[forloop.index0] | relative_url }}">{{ n }}</a></li>{% endfor %}</ol></nav>{% endif -%}

@@ -1,0 +1,23 @@
+{%- comment -%}
+Builds the breadcrumb trail for the current page, shared by the visible
+breadcrumbs (breadcrumbs.html) and the BreadcrumbList data (schema.html).
+Sets crumb_names and crumb_urls: the steps between Home and the current page.
+{%- endcomment -%}
+{%- assign crumb_names = "" | split: "" -%}
+{%- assign crumb_urls = "" | split: "" -%}
+{%- assign crumb_here = page.title -%}
+{%- if page.collection == "posts" or page.layout == "author" -%}
+  {%- assign crumb_names = crumb_names | push: "Articles" -%}{%- assign crumb_urls = crumb_urls | push: "/articles/" -%}
+{%- elsif page.layout == "cop" -%}
+  {%- assign crumb_names = crumb_names | push: "Paris Agreement" | push: "Climate talks" -%}{%- assign crumb_urls = crumb_urls | push: "/paris-agreement/" | push: "/events/" -%}
+{%- elsif page.layout == "country" -%}
+  {%- assign crumb_c = site.data.countries[page.country] -%}{%- assign crumb_here = crumb_c.name | default: page.title -%}
+  {%- assign crumb_names = crumb_names | push: "Paris Agreement" -%}{%- assign crumb_urls = crumb_urls | push: "/paris-agreement/" -%}
+  {%- if crumb_c.part_of -%}{%- assign crumb_bloc = site.data.countries[crumb_c.part_of] -%}
+    {%- assign crumb_names = crumb_names | push: crumb_bloc.name -%}{%- assign crumb_bloc_url = "/countries/" | append: crumb_c.part_of | append: "/" -%}{%- assign crumb_urls = crumb_urls | push: crumb_bloc_url -%}
+  {%- endif -%}
+{%- elsif page.url == "/events/" -%}
+  {%- assign crumb_names = crumb_names | push: "Paris Agreement" -%}{%- assign crumb_urls = crumb_urls | push: "/paris-agreement/" -%}
+{%- elsif page.section == "explore" and page.url != "/what-is-a-carbon-handprint/" and page.url != "/grow-your-handprint/" -%}
+  {%- assign crumb_names = crumb_names | push: "The idea" -%}{%- assign crumb_urls = crumb_urls | push: "/what-is-a-carbon-handprint/" -%}
+{%- endif -%}

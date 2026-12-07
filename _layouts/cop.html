@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign e = site.data.events | where: "slug", page.event | first %}{% assign now = site.time | date: "%Y-%m-%d" %}{% assign last = e.end | default: e.start | date: "%Y-%m-%d" %}
 <article class="wrap prose c-blue">
-  <p class="meta"><a href="{{ '/events/' | relative_url }}" class="typelabel">Climate talks and deadlines</a></p>
+  {% include breadcrumbs.html %}
   <h1>{{ page.title }}</h1>
   <p class="lede">{% if e.kind == "deadline" %}Deadline: {% if e.year %}by {{ e.year }}{% else %}{{ e.start | date: "%-d %B %Y" }}{% endif %}{% if e.outcome %} · {{ e.outcome }}{% endif %}{% else %}{{ e.start | date: "%-d %B" }} to {{ e.end | date: "%-d %B %Y" }}{% endif %}{% if e.place %} · {% if e.country %}<a href="{{ '/countries/' | append: e.country | append: '/' | relative_url }}">{{ e.place }}</a>{% else %}{{ e.place }}{% endif %}{% endif %}{% if last >= now %} · upcoming{% endif %}</p>
   <p>{{ e.text }}</p>
