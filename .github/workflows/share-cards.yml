@@ -39,7 +39,7 @@ jobs:
           python3 tools/share_cards.py
       - name: Commit any changes
         run: |
-          git add -A news assets/images/share.png assets/images/share _data/share_cards.yml
+          git add -A in-brief assets/images/share.png assets/images/share _data/share_cards.yml
           if git diff --cached --quiet; then echo "Nothing to update"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"

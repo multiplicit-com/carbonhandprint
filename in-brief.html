@@ -1,0 +1,13 @@
+---
+layout: page
+accent: blue
+title: In brief
+lede: Short summaries of climate news, written by us, each with a link to the original.
+permalink: /in-brief/
+description: "Short summaries of climate news and the Paris Agreement, each with a link to the original source."
+---
+{% assign briefs = site.news | where: "snippet", true | sort: "date" | reverse %}
+<div class="loadmore" data-step="10" data-years><ul class="newscards briefs">
+{% for n in briefs %}{% include briefentry.html item=n %}
+{% endfor %}</ul></div>
+<p class="meta"><a href="{{ '/news/' | relative_url }}">All news</a></p>

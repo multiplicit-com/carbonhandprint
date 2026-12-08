@@ -5,5 +5,7 @@ brief: india-non-fossil-half
 title: India reaches 50% non-fossil power capacity
 description: Half of India's installed power capacity now comes from non-fossil sources, five years ahead of its 2030 target.
 date: 2025-07-01
-permalink: /news/india-non-fossil-half/
+permalink: /in-brief/india-non-fossil-half/
+sitemap: false
+noindex: true
 ---

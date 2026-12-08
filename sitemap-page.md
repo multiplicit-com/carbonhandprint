@@ -37,6 +37,7 @@ description: Every section and page on carbonhandprint.org.
 
 - [All articles](/articles/)
 - [News](/news/)
+- [In brief](/in-brief/)
 
 {% for p in site.posts %}- [{{ p.title }}]({{ p.url }})
 {% endfor %}

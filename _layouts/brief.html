@@ -1,33 +1,17 @@
 ---
 layout: default
 ---
+{%- comment -%}A small page per In brief, so a share on Facebook shows the brief's own title, summary and picture. Readers are sent on to the brief on the In brief page.{%- endcomment -%}
 {%- assign n = site.news | where: "slug", page.brief | first -%}
-{%- include news-home.html item=n -%}
-{%- assign accent = "teal" -%}{%- if n.events -%}{%- assign accent = "blue" -%}{%- elsif n.countries -%}{%- assign accent = site.data.countries[n.countries.first].accent | default: "blue" -%}{%- endif -%}
-{%- assign host = n.link | split: "/" -%}
-{%- if n.date_precision == "year" -%}{%- assign d = n.date | date: "%Y" -%}{%- elsif n.date_precision == "month" -%}{%- assign d = n.date | date: "%B %Y" -%}{%- else -%}{%- assign d = n.date | date: "%-d %B %Y" -%}{%- endif -%}
-<article class="wrap prose brief c-{{ accent }}">
+{%- assign target = '/in-brief/#n-' | append: page.brief | relative_url -%}
+<script>location.replace({{ target | jsonify }});</script>
+<article class="wrap prose c-blue">
   <header class="pagehead">
     {% include breadcrumbs.html %}
-    <p class="meta">In brief · <time datetime="{{ n.date | date_to_xmlschema }}">{{ d }}</time></p>
     <h1>{{ n.title }}</h1>
   </header>
   <div class="body">
-    <p class="summary">{{ n.description }}</p>
-    <p class="meta">Source: <a href="{{ n.link }}" rel="nofollow noopener">{{ n.source | default: host[2] }}</a></p>
-    {%- capture more -%}{% for ev in n.events %}{% assign e = site.data.events | where: "slug", ev | first %}{% if e %}<li><a href="{{ '/events/' | append: ev | append: '/' | relative_url }}">{{ e.name }}</a></li>{% endif %}{% endfor %}{% for c in n.countries %}{% if site.data.countries[c] %}<li><a href="{{ '/countries/' | append: c | append: '/' | relative_url }}">{{ site.data.countries[c].name }}</a></li>{% endif %}{% endfor %}{% for r in n.related %}{% unless r.url contains '/events/' %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endunless %}{% endfor %}{% if n.tags contains "paris-agreement" %}<li><a href="{{ '/paris-agreement/' | relative_url }}">Where the Paris Agreement stands</a></li>{% endif %}{%- endcapture -%}
-    {% if more != "" %}<h2>More on this</h2>
-    <ul class="brief-more">{{ more }}</ul>{% endif %}
-    {%- comment -%}Related articles: up to three about the same talks, or the same country and topic; failing that, up to two general articles on the same topic.{%- endcomment -%}
-    {%- assign shown = 0 -%}{%- assign seen = "" -%}
-    {%- capture rel -%}{% for pass in (1..2) %}{% for post in site.posts %}{% assign key = "@" | append: post.url | append: "@" %}{% unless seen contains key %}{% assign hit = false %}{% if pass == 1 %}{% for ev in n.events %}{% if post.events contains ev %}{% assign hit = true %}{% endif %}{% endfor %}{% assign topic = false %}{% for t in n.tags %}{% if post.tags contains t %}{% assign topic = true %}{% endif %}{% endfor %}{% if topic %}{% for c in n.countries %}{% if post.countries contains c %}{% assign hit = true %}{% endif %}{% endfor %}{% endif %}{% else %}{% unless post.countries %}{% for t in n.tags %}{% if post.tags contains t %}{% assign hit = true %}{% endif %}{% endfor %}{% endunless %}{% endif %}{% if hit and pass == 2 and shown > 0 and seen contains "#1" %}{% assign hit = false %}{% endif %}{% assign cap = 3 %}{% if pass == 2 %}{% assign cap = 2 %}{% endif %}{% if hit and shown < cap %}{% assign shown = shown | plus: 1 %}{% assign seen = seen | append: key %}{% if pass == 1 %}{% assign seen = seen | append: "#1" %}{% endif %}{% include postitem.html post=post %}{% endif %}{% endunless %}{% endfor %}{% endfor %}{%- endcapture -%}
-    {% if shown > 0 %}<h2>Related articles</h2>
-    <ul class="postlist">{{ rel }}</ul>{% endif %}
-    {%- comment -%}Other In briefs about the same talks or countries.{%- endcomment -%}
-    {%- assign bshown = 0 -%}
-    {%- capture briefs -%}{% assign all = site.news | where: "snippet", true | sort: "date" | reverse %}{% for b in all %}{% if b.slug != n.slug %}{% assign hit = false %}{% for ev in n.events %}{% if b.events contains ev %}{% assign hit = true %}{% endif %}{% endfor %}{% for c in n.countries %}{% if b.countries contains c %}{% assign hit = true %}{% endif %}{% endfor %}{% if hit and bshown < 3 %}{% assign bshown = bshown | plus: 1 %}{% assign bp = site.pages | where: "brief", b.slug | first %}{% if bp %}<li><a href="{{ bp.url | relative_url }}">{{ b.title }}</a> <time datetime="{{ b.date | date_to_xmlschema }}">{{ b.date | date: "%-d %b %Y" }}</time></li>{% endif %}{% endif %}{% endif %}{% endfor %}{%- endcapture -%}
-    {% if bshown > 0 %}<h2>More in brief</h2>
-    <ul class="brief-more">{{ briefs }}</ul>{% endif %}
-    <p class="meta"><a href="{{ '/news/' | relative_url }}">All news</a></p>
+    <p>{{ n.description }}</p>
+    <p><a href="{{ target }}">Read it on our In brief page</a></p>
   </div>
 </article>
