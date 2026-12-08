@@ -1,6 +1,7 @@
 ---
 title: "The United States has left the Paris Agreement"
 snippet: true
+reference_source: true
 date: 2026-01-27
 link: https://eelp.law.harvard.edu/tracker/paris-climate-agreement
 source: Harvard EELP
