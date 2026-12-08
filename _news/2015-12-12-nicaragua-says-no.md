@@ -9,4 +9,6 @@ description: "At the Paris summit, Nicaragua declined to sign because the deal d
 countries: [nicaragua]
 events: [cop21]
 tags: [paris-agreement]
+card_image: "https://static.time.com/v3/assets/bltea6093859af6183b/blt8cdfedded0b13eab/6988cf930a4a224f5b9ce65a/nicaragua.jpeg?branch=production&width=4950&quality=75&auto=webp&crop=16:9"
+link_title: "Nicaragua Didn't Sign the Paris Agreement Because It Didn't Go Far Enough"
 ---

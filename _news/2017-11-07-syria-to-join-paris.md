@@ -11,4 +11,6 @@ tags: [paris-agreement]
 related:
   - url: /events/cop23/
     title: "COP23, Bonn (2017)"
+card_image: "https://i.natgeofe.com/n/ca51e829-53c8-43eb-a47e-e641473f78cc/parisclimatemap_16x9.jpg?w=1200"
+link_title: "Syria to Join Paris Climate Pact, Leaving U.S. Isolated"
 ---
