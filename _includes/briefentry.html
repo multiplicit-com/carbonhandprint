@@ -8,7 +8,14 @@
   <span class="sn-label"><time datetime="{{ n.date | date_to_xmlschema }}">{{ d }}</time></span>
   <h2 class="sn-title">{{ n.title }}</h2>
   <p class="summary">{{ n.description }}</p>
-  <p class="sn-source">Read the original at <a href="{{ n.link }}" rel="nofollow noopener">{{ n.source | default: host[2] }}</a></p>
+  <a class="linkcard brief-source{% if n.card_image %} has-img{% endif %}" href="{{ n.link }}" rel="nofollow noopener">
+    {% if n.card_image %}<img src="{{ n.card_image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='{{ '/assets/images/card-fallback.svg' | relative_url }}'">{% endif %}
+    <span class="lc-body">
+      {% if n.link_title %}<span class="lc-site">Original article · {{ n.source | default: host[2] }}</span>
+      <span class="lc-title">{{ n.link_title }}</span>{% else %}<span class="lc-site">Original article</span>
+      <span class="lc-title">{{ n.source | default: host[2] }}</span>{% endif %}
+    </span>
+  </a>
   {% if more != "" %}<p class="onsite">More on: {{ more }}</p>{% endif %}
   {% if brief_rel_n > 0 %}<p class="onsite">Related {% if brief_rel_n == 1 %}article{% else %}articles{% endif %}: {{ brief_rel }}</p>{% endif %}
 </li>
