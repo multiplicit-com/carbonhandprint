@@ -1,4 +1,4 @@
-{%- comment -%}One In brief in full, for the In brief page. include.item is the _news item.{%- endcomment -%}
+{%- comment -%}One In brief in full, for the In brief page. include.item is the _news item. Its source shows as an article card, or as a plain Source: link when reference_source: true (a reference page such as a tracker, not an article).{%- endcomment -%}
 {%- assign n = include.item -%}{%- assign host = n.link | split: "/" -%}
 {%- if n.date_precision == "year" -%}{%- assign d = n.date | date: "%Y" -%}{%- elsif n.date_precision == "month" -%}{%- assign d = n.date | date: "%B %Y" -%}{%- else -%}{%- assign d = n.date | date: "%-d %B %Y" -%}{%- endif -%}
 {%- capture more -%}{% for ev in n.events %}{% assign e = site.data.events | where: "slug", ev | first %}{% if e %}<a href="{{ '/events/' | append: ev | append: '/' | relative_url }}">{{ e.name }}</a>{% endif %}{% endfor %}{% for c in n.countries %}{% if site.data.countries[c] %}<a href="{{ '/countries/' | append: c | append: '/' | relative_url }}">{{ site.data.countries[c].name }}</a>{% endif %}{% endfor %}{% for r in n.related %}{% unless r.url contains '/events/' %}<a href="{{ r.url | relative_url }}">{{ r.title }}</a>{% endunless %}{% endfor %}{% if n.tags contains "paris-agreement" %}<a href="{{ '/paris-agreement/' | relative_url }}">Where the Paris Agreement stands</a>{% endif %}{%- endcapture -%}
@@ -8,7 +8,8 @@
   <span class="sn-label"><time datetime="{{ n.date | date_to_xmlschema }}">{{ d }}</time></span>
   <h2 class="sn-title">{{ n.title }}</h2>
   <p class="summary">{{ n.description }}</p>
-  <a class="linkcard brief-source{% if n.card_image %} has-img{% endif %}" href="{{ n.link }}" rel="nofollow noopener">
+  {% if n.reference_source %}<p class="sn-source">Source: <a href="{{ n.link }}" rel="nofollow noopener">{{ n.source | default: host[2] }}</a></p>
+  {% else %}<a class="linkcard brief-source{% if n.card_image %} has-img{% endif %}" href="{{ n.link }}" rel="nofollow noopener">
     {% if n.card_image %}<img src="{{ n.card_image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='{{ '/assets/images/card-fallback.svg' | relative_url }}'">{% endif %}
     <span class="lc-body">
       {% if n.link_title %}<span class="lc-site">Original article · {{ n.source | default: host[2] }}</span>
@@ -16,6 +17,7 @@
       <span class="lc-title">{{ n.source | default: host[2] }}</span>{% endif %}
     </span>
   </a>
+  {% endif %}
   {% if more != "" %}<p class="onsite">More on: {{ more }}</p>{% endif %}
   {% if brief_rel_n > 0 %}<p class="onsite">Related {% if brief_rel_n == 1 %}article{% else %}articles{% endif %}: {{ brief_rel }}</p>{% endif %}
 </li>
