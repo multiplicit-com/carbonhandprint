@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Give every In brief its own page at /news/<slug>/.
+"""Give every In brief a small share page at /in-brief/<slug>/.
 
 Usage:
     python3 tools/briefs.py
 
-Writes news/<slug>.md for each _news item marked snippet: true, copying the
-title, description and date the page and its share card need. The page
-itself is drawn by _layouts/brief.html from the _news item, so edit the
-_news file, not the page. Pages for briefs that no longer exist are
+Writes in-brief/<slug>.md for each _news item marked snippet: true, copying the
+title, description and date its share card and preview need. Facebook and
+other sites read the page; readers are sent on to the brief on /in-brief/.
+The page is drawn by _layouts/brief.html, so edit the _news file, not the
+page. Pages for briefs that no longer exist are
 removed. Unchanged pages are left alone. Needs PyYAML.
 """
 import os, re, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC, OUT = os.path.join(ROOT, "_news"), os.path.join(ROOT, "news")
+SRC, OUT = os.path.join(ROOT, "_news"), os.path.join(ROOT, "in-brief")
 HEAD = "# Made by tools/briefs.py from _news/{0}. Edit that file, not this one.\n"
 
 
@@ -40,7 +41,7 @@ def main():
         s = slug(name)
         data = {"layout": "brief", "brief": s, "title": fm["title"],
                 "description": fm.get("description", ""), "date": fm["date"],
-                "permalink": f"/news/{s}/"}
+                "permalink": f"/in-brief/{s}/", "sitemap": False, "noindex": True}
         body = "---\n" + HEAD.format(name) + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=1000) + "---\n"
         path = os.path.join(OUT, s + ".md")
         wanted.add(s + ".md")

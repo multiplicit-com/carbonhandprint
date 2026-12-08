@@ -198,7 +198,7 @@ def pages():
         s = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d{4}-\d{2}-\d{2}-", "", os.path.splitext(name)[0]).lower()).strip("-")
         accent = "blue" if fm.get("events") else countries.get((fm.get("countries") or [None])[0], {}).get("accent", "teal")
         meta = " · ".join(x for x in (fmt(fm["date"], True), fm.get("source")) if x)
-        yield f"/news/{s}/", fm["title"], "In brief", fm.get("description"), accent, meta
+        yield f"/in-brief/{s}/", fm["title"], "In brief", fm.get("description"), accent, meta
 
     for name in sorted(os.listdir(os.path.join(ROOT, "_posts"))):
         fm = front_matter(os.path.join(ROOT, "_posts", name))

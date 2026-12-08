@@ -5,5 +5,7 @@ brief: us-endangerment-finding
 title: US EPA overturns the endangerment finding
 description: The EPA has overturned its 2009 finding that greenhouse gases endanger public health, the legal basis for federal emissions rules.
 date: 2026-02-01
-permalink: /news/us-endangerment-finding/
+permalink: /in-brief/us-endangerment-finding/
+sitemap: false
+noindex: true
 ---

@@ -5,5 +5,7 @@ brief: nicaragua-says-no
 title: Nicaragua refuses to sign the Paris Agreement
 description: At the Paris summit, Nicaragua declined to sign because the deal did not go far enough. Its chief negotiator, Paul Oquist, said voluntary pledges were "a path to failure" and that Nicaragua did not want to be an accomplice to a world 3 °C or 4 °C warmer.
 date: 2015-12-12
-permalink: /news/nicaragua-says-no/
+permalink: /in-brief/nicaragua-says-no/
+sitemap: false
+noindex: true
 ---

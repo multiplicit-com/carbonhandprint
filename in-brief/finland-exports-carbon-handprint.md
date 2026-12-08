@@ -5,5 +5,7 @@ brief: finland-exports-carbon-handprint
 title: Finland's exports have a 22 million tonne carbon handprint
 description: Syke estimates that Finnish exports cut emissions abroad by more than 22 million tonnes of CO2e in 2022 by replacing more polluting products, about 3% more than in 2019. Most of it came from chemical, forest, metal and electronics products. The release, in Finnish, notes large uncertainties in the method.
 date: 2026-04-13
-permalink: /news/finland-exports-carbon-handprint/
+permalink: /in-brief/finland-exports-carbon-handprint/
+sitemap: false
+noindex: true
 ---

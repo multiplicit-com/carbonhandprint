@@ -12,7 +12,10 @@ sitemap: false
   <language>en-gb</language>
   <atom:link href="{{ page.url | absolute_url }}" rel="self" type="application/rss+xml"/>
   <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
-{%- assign all = site.posts | concat: site.news | sort: "date" | reverse %}
+{%- comment -%}A link card for the same article as an In brief is left out, so Facebook doesn't get the story twice.{%- endcomment -%}
+{%- assign brief_links = "" %}{% for b in site.news %}{% if b.snippet %}{% assign brief_links = brief_links | append: "@" | append: b.link | append: "@" %}{% endif %}{% endfor %}
+{%- assign all = "" | split: "" %}{% assign merged = site.posts | concat: site.news | sort: "date" | reverse %}
+{%- for n in merged %}{% assign key = "@" | append: n.link | append: "@" %}{% if n.collection == "news" and n.snippet != true and brief_links contains key %}{% continue %}{% endif %}{% assign all = all | push: n %}{% endfor %}
 {%- for n in all limit: 25 %}
 {%- if n.collection == "posts" %}
   {%- assign url = n.url | absolute_url %}
@@ -22,7 +25,7 @@ sitemap: false
   {%- assign summary = n.description | default: n.excerpt | strip_html | strip_newlines | truncate: 280 %}
 {%- else %}
   {%- assign rel = nil %}
-  {%- if n.snippet %}{% include news-home.html item=n %}{% assign rel = news_href %}{% assign url = rel | absolute_url %}
+  {%- if n.snippet %}{% include news-home.html item=n %}{% assign rel = news_share %}{% assign url = rel | absolute_url %}
   {%- else %}{% assign url = n.link %}{% endif %}
   {%- assign card = nil %}{% if rel %}{% assign relpage = rel | split: '#' | first %}{% assign card = site.data.share_cards[relpage] %}{% endif %}
   {%- if n.snippet and card %}{% assign img = card | absolute_url %}{% elsif n.card_image %}{% assign img = n.card_image %}{% elsif card %}{% assign img = card | absolute_url %}{% else %}{% assign img = '/assets/images/share.png' | absolute_url %}{% endif %}
