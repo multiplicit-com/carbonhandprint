@@ -11,5 +11,5 @@ related:
   - url: /events/cop31/
     title: "COP31, Antalya (2026)"
 card_image: "https://unfccc.int/sites/default/files/styles/hero_image/public/2026-12/55666337063_d55cb75182_k.jpg?itok=Gp2BQi15"
-link_title: "Strengthening climate multilateralism for a new era of delivery - statement from UN Climate Change Executive Secretary"
+link_title: "Strengthening climate multilateralism for a new era of delivery: statement from UN Climate Change Executive Secretary"
 ---
