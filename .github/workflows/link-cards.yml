@@ -4,7 +4,7 @@ name: Link cards
 on:
   push:
     branches: [main]
-    paths: ["_news/**"]
+    paths: ["_news/**", "tools/og.py"]
   workflow_dispatch:
 
 permissions:

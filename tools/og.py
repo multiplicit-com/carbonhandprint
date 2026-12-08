@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill in a link card for a news or response post.
+"""Fill in a link card for a news item (for an In brief, the card for its source).
 
 Usage:
     python3 tools/og.py _news/2027-01-15-some-story.md [more files...]
@@ -41,8 +41,6 @@ def update(path, force):
     link = re.search(r"^link:\s*(\S+)", fm, re.M)
     if not link:
         return print(f"{path}: no link")
-    if re.search(r"^snippet:\s*true", fm, re.M):
-        return print(f"{path}: snippet, no card needed")
     if re.search(r"^card_image:", fm, re.M) and not force:
         return print(f"{path}: already has card_image")
     p = OG()
