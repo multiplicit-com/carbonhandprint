@@ -1,7 +1,6 @@
 ---
 title: "EU carbon market reform stalls as Italy blocks a deal"
 snippet: true
-highlight: true
 date: 2026-12-12
 link: https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in
 source: Euronews
