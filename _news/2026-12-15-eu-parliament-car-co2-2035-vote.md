@@ -1,7 +1,6 @@
 ---
 title: "MEPs vote to scrap EU's 2035 combustion-engine ban"
 snippet: true
-highlight: true
 date: 2026-12-15
 link: https://www.euronews.com/2026/12/15/meps-vote-to-scrap-eus-2035-combustion-engine-ban
 source: Euronews
