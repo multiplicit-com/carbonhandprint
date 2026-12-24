@@ -1,7 +1,6 @@
 ---
 title: "South Korea says to phase out 60 coal-powered stations by 2040"
 snippet: true
-highlight: true
 date: 2026-12-17
 link: https://www.freemalaysiatoday.com/category/world/2026/12/17/south-korea-says-to-phase-out-60-coal-powered-stations-by-2040
 source: AFP
