@@ -8,5 +8,5 @@ description: "The Data Center Valley site in Ekibastuz is planned to reach up to
 countries: [kazakhstan]
 tags: [ai]
 card_image: "https://images.euronews.com/articles/stories/10/02/85/54/1200x675_cmsv2_ac229363-a881-5be8-9668-851a25dfec88-10028554.jpg"
-link_title: "Kazakhstan's Data Center Valley faces energy and environmental concern"
+link_title: "Kazakhstan's 1 GW Data Center Valley project moves forward amid energy and environmental concerns"
 ---
