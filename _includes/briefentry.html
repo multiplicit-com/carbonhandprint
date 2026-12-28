@@ -1,4 +1,4 @@
-{%- comment -%}One In brief in full, for the In brief page. include.item is the _news item. Its source shows as an article card, or as a plain Source: link when reference_source: true (a reference page such as a tracker, not an article).{%- endcomment -%}
+{%- comment -%}One In brief in full, for the In brief page. include.item is the _news item. Its source shows as an article card, or as a plain Source: link when reference_source: true (a reference page such as a tracker, not an article). Up to two more_sources (link, source, title) follow as plain links, so a brief cites at most three.{%- endcomment -%}
 {%- assign n = include.item -%}{%- assign host = n.link | split: "/" -%}
 {%- if n.date_precision == "year" -%}{%- assign d = n.date | date: "%Y" -%}{%- elsif n.date_precision == "month" -%}{%- assign d = n.date | date: "%B %Y" -%}{%- else -%}{%- assign d = n.date | date: "%-d %B %Y" -%}{%- endif -%}
 {%- capture more -%}{% for ev in n.events %}{% assign e = site.data.events | where: "slug", ev | first %}{% if e %}<a href="{{ '/events/' | append: ev | append: '/' | relative_url }}">{{ e.name }}</a>{% endif %}{% endfor %}{% for c in n.countries %}{% if site.data.countries[c] %}<a href="{{ '/countries/' | append: c | append: '/' | relative_url }}">{{ site.data.countries[c].name }}</a>{% endif %}{% endfor %}{% for r in n.related %}{% unless r.url contains '/events/' %}<a href="{{ r.url | relative_url }}">{{ r.title }}</a>{% endunless %}{% endfor %}{% if n.tags contains "paris-agreement" %}<a href="{{ '/paris-agreement/' | relative_url }}">Where the Paris Agreement stands</a>{% endif %}{%- endcapture -%}
@@ -18,6 +18,7 @@
     </span>
   </a>
   {% endif %}
+  {% if n.more_sources.size > 0 %}<p class="sn-source">Other sources: {% for s in n.more_sources limit: 2 %}{% assign sh = s.link | split: "/" %}{% unless forloop.first %}<span class="sep"> · </span>{% endunless %}{% if s.title %}<a href="{{ s.link }}" rel="nofollow noopener">{{ s.title }}</a> ({{ s.source | default: sh[2] }}){% else %}<a href="{{ s.link }}" rel="nofollow noopener">{{ s.source | default: sh[2] }}</a>{% endif %}{% endfor %}</p>{% endif %}
   {% if more != "" %}<p class="onsite">More on: {{ more }}</p>{% endif %}
   {% if brief_rel_n > 0 %}<p class="onsite">Related {% if brief_rel_n == 1 %}article{% else %}articles{% endif %}: {{ brief_rel }}</p>{% endif %}
 </li>

@@ -86,6 +86,19 @@ tags: [paris-agreement]
 
 Add `date_precision: month` if you only know the month.
 
+A brief can cite up to three sources. `link` and `source` are the main one (shown as the article card on /in-brief/); add up to two more, each vetted the same way (no paywalls, limited-sources rule), when they add something:
+
+```yaml
+more_sources:
+  - link: https://second-source.example/story
+    source: Reuters
+    title: "Their headline"
+  - link: https://official-statement.example/page
+    source: UNFCCC
+```
+
+`title` is optional. One source is fine when that's all there is. A brief still needs a home page on this site (a country or event page) for its "More on" links.
+
 News links and snippets show an "On this site" link automatically: to the first country's page, or to the Paris Agreement page if tagged `paris-agreement`. To choose the links yourself, add:
 
 ```yaml
