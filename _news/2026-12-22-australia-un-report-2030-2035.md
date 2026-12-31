@@ -1,7 +1,6 @@
 ---
 title: "Australia tells UN its current policies fall short of its 2035 target"
 snippet: true
-highlight: true
 reference_source: true
 date: 2026-12-22
 link: https://unfccc.int/sites/default/files/resource/Australias%20BTR2NC9%20FINAL%20DEC%2021122026.pdf
