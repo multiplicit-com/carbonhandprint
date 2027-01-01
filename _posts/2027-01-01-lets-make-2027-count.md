@@ -3,6 +3,8 @@ title: "Let's make 2027 count"
 description: "Twenty years after the carbon handprint idea began, a look back at how far it has spread, how the Paris Agreement has fared, and what 2027 holds."
 tags: [idea, history, paris-agreement]
 countries: [finland, us, ethiopia]
+hero: /assets/images/posts/2027.jpg
+image: /assets/images/posts/2027.jpg
 ---
 
 Happy New Year. At the start of 2019 we wrote that, despite the United States walking away, "[Paris is still a go](/articles/2019/01/lets-make-2019-count/)". Eight years on it is worth asking how that held up, and this year gives us a second reason to look back.
