@@ -49,6 +49,12 @@
   url: https://link.springer.com/article/10.1007/s44498-026-00247-1
   note: Peer-reviewed method for estimating the handprint of a country's exports, applied to Finland, with an estimate of 12.9 million tonnes CO2e for 2019. The authors present it as a screening indicator of potential, not realised, emission cuts.
   group: Research reports
+- title: "Life cycle performance and carbon handprint of lithium-ion batteries in electric vehicles"
+  publisher: Busch, Chen and Kendall, Journal of Industrial Ecology
+  date: "2026"
+  url: https://link.springer.com/article/10.1007/s44498-026-00112-1
+  note: Models US cars from 2025 to 2050 and estimates that each kWh of battery made for an electric car avoids 300 to 600 kg CO2e compared with combustion cars. It also finds that electric cars increase metal extraction by 117% and critical mineral extraction by 179%.
+  group: Research reports
 - title: "The Environmental Handprint: final report of the Environmental Handprint project (2018 to 2021)"
   publisher: VTT and LUT University (VTT Technology 392)
   date: "2021"

@@ -1908,7 +1908,7 @@ uk:
   owid: united-kingdom
   region: Europe
   accent: blue
-  lede: The first major economy to put net zero by 2050 into law, now aiming for clean power by 2030.
+  lede: The first major economy to put net zero by 2050 into law, with its 2030 clean power target now in doubt.
   cat_url: https://climateactiontracker.org/countries/uk/
   cat_date: October 2025
   rating: Insufficient
@@ -1929,7 +1929,11 @@ uk:
     source: Climate Action Tracker
     url: https://climateactiontracker.org/countries/uk/
   - label: Recent
-    text: The Clean Power 2030 plan targets 95% low-carbon electricity by 2030, and the UK is linking its emissions trading scheme with the EU's. Overseas aid, which funds climate finance, has been cut from 0.5% to 0.3% of national income.
+    text: The Clean Power 2030 plan set a target of 95% low-carbon electricity by 2030. In December 2026 two officials reportedly said it had been dropped as unrealistic, while the energy department called it a stretch target it is still working towards.
+    source: reNEWS
+    url: https://www.renews.biz/other-news/uk-has-dropped-clean-power-2030-target/
+  - label: Carbon market and aid
+    text: The UK is linking its emissions trading scheme with the EU's. Overseas aid, which funds climate finance, has been cut from 0.5% to 0.3% of national income.
     source: Climate Action Tracker
     url: https://climateactiontracker.org/countries/uk/
   timeline:
