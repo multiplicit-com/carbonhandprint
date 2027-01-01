@@ -1,9 +1,4 @@
 # Reading list, oldest first. `text` is shown after the title (HTML allowed). `kind` is the schema.org type.
-- when: "2007"
-  url: "https://www.ceeindia.org/handprint.php"
-  title: "Handprint"
-  text: "Centre for Environment Education (India). CEE highlights Handprint as a symbol of positive action for sustainability at the Conference on Environmental Education in Ahmedabad."
-  kind: Article
 - when: "2013"
   url: "https://kkh.ltrr.arizona.edu/kkh/natsgc/pdfs-2014/Our-Environmental-Handprint.pdf"
   title: "Our Environmental Handprint: The Good We Do"
